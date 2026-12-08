@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+
+    <style>
+        body {
+            background-color: rgb(220, 235, 255);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px gray;
+            width: 350px;
+        }
+
+        h1 {
+            color: rgb(4, 4, 151);
+        }
+
+        #clock {
+            font-size: 40px;
+            color: rgb(37, 99, 235);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        #date {
+            color: gray;
+            font-size: 18px;
+        }
+
+        #countdown {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Digital Clock</h1>
+
+        <div id="clock">00:00:00</div>
+
+        <div id="date"></div>
+
+        <hr>
+
+        <h2>New Year Countdown</h2>
+
+        <div id="countdown"></div>
+
+    </div>
+
+    <script>
+
+        // Function to update clock
+        function updateClock() {
+
+            let now = new Date();
+
+            let hours = String(now.getHours()).padStart(2, '0');
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+            let seconds = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById("clock").innerHTML =
+                hours + ":" + minutes + ":" + seconds;
+
+            document.getElementById("date").innerHTML =
+                now.toDateString();
+        }
+
+        setInterval(updateClock, 1000);
+
+        updateClock();
+
+
+        // Countdown function
+        function updateCountdown() {
+
+            let now = new Date();
+
+            let newYear = new Date("January 1, 2027 00:00:00");
+
+            let difference = newYear - now;
+
+            if (difference <= 0) {
+                document.getElementById("countdown").innerHTML =
+                    "Happy New Year!";
+                return;
+            }
+
+            let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            let hours = Math.floor(
+                (difference / (1000 * 60 * 60)) % 24
+            );
+
+            let minutes = Math.floor(
+                (difference / (1000 * 60)) % 60
+            );
+
+            let seconds = Math.floor(
+                (difference / 1000) % 60
+            );
+
+            document.getElementById("countdown").innerHTML =
+                days + " Days " +
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds";
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        updateCountdown();
+
+    </script>
+
+</body>
+</html>
